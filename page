@@ -1,0 +1,322 @@
+import React, { useState, useEffect } from 'react';
+
+const FortnitePortfolio = () => {
+  const [currentSection, setCurrentSection] = useState(0);
+  const [gliderPosition, setGliderPosition] = useState({ x: 0, y: -100 });
+
+  const sections = [
+    { id: 'hero', title: 'Hero' },
+    { id: 'drop', title: 'Drop' },
+    { id: 'glider', title: 'Glider' },
+    { id: 'team', title: 'Squad' },
+    { id: 'ranking', title: 'Ranking' },
+    { id: 'stats', title: 'Stats' },
+    { id: 'contact', title: 'Contact' }
+  ];
+
+  // Glider animation effect
+  useEffect(() => {
+    if (currentSection === 2) {
+      const timer = setTimeout(() => {
+        setGliderPosition({ x: 300, y: 200 });
+      }, 500);
+      return () => clearTimeout(timer);
+    } else {
+      setGliderPosition({ x: 0, y: -100 });
+    }
+  }, [currentSection]);
+
+  const scrollToSection = (index) => {
+    setCurrentSection(index);
+  };
+
+  const HeroSection = () => (
+    <div className="flex flex-col items-center justify-center h-full text-center animate-pulse">
+      <div className="mb-8 animate-bounce">
+        <div className="text-yellow-400 text-9xl mb-4">👑</div>
+      </div>
+      
+      <h1 className="text-6xl md:text-8xl font-black text-white mb-4 tracking-tight bg-gradient-to-r from-blue-400 via-purple-500 to-blue-400 bg-clip-text text-transparent animate-pulse">
+        gxngas!
+      </h1>
+      
+      <p className="text-xl text-blue-200 mb-8">
+        Competitive Player PT 🇵🇹
+      </p>
+      
+      <div className="flex space-x-2">
+        {[...Array(5)].map((_, i) => (
+          <div key={i} className="text-yellow-400 text-2xl animate-pulse">⭐</div>
+        ))}
+      </div>
+    </div>
+  );
+
+  const DropSection = () => (
+    <div className="flex flex-col items-center justify-center h-full">
+      <div className="relative rounded-3xl overflow-hidden shadow-2xl mb-6 border-4 border-green-400 hover:scale-105 transition-transform duration-300">
+        <div className="w-96 h-64 bg-gradient-to-br from-green-200 via-green-400 to-blue-500 relative">
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="text-center">
+              <div className="text-white text-6xl mb-4">🏞️</div>
+              <div className="text-white text-2xl font-bold mb-4">RANGER'S RUIN</div>
+              <div className="grid grid-cols-4 gap-3 max-w-48 mx-auto">
+                {[...Array(8)].map((_, i) => (
+                  <div key={i} className="w-6 h-6 bg-yellow-400 rounded transform rotate-45"></div>
+                ))}
+              </div>
+              <div className="mt-4 flex justify-center space-x-2">
+                {[...Array(3)].map((_, i) => (
+                  <div key={i} className="w-8 h-8 bg-gray-500 rounded"></div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <h2 className="text-3xl font-bold text-white text-center mb-4">
+        Ranger's Ruin
+      </h2>
+      
+      <p className="text-lg text-blue-200 text-center max-w-md">
+        O meu drop favorito! 🏞️
+      </p>
+    </div>
+  );
+
+  const GliderSection = () => (
+    <div className="relative h-full overflow-hidden">
+      <div className="flex flex-col items-center justify-center h-full">
+        <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-cyan-400 hover:scale-105 transition-transform duration-300">
+          <div className="w-96 h-64 bg-gradient-to-br from-green-200 via-green-400 to-blue-500 relative">
+            <div className="absolute inset-0">
+              <div className="text-center pt-4">
+                <div className="text-white text-xl font-bold mb-4">GLIDER PATH</div>
+                <div className="flex justify-center items-center h-32">
+                  <div className="grid grid-cols-6 gap-2">
+                    {[...Array(18)].map((_, i) => (
+                      <div key={i} className="w-3 h-3 bg-red-500 rounded-full animate-ping" style={{ animationDelay: `${i * 0.1}s` }}></div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Glider animado */}
+            <div
+              className="absolute z-10 transition-all duration-2000 ease-in-out"
+              style={{ 
+                left: currentSection === 2 ? `${gliderPosition.x}px` : '0px', 
+                top: currentSection === 2 ? `${gliderPosition.y}px` : '-100px',
+                transform: 'rotate(15deg)'
+              }}
+            >
+              <div className="text-4xl animate-bounce">
+                🪂
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const TeamSection = () => (
+    <div className="flex flex-col items-center justify-center h-full">
+      <h2 className="text-4xl font-bold text-white mb-8 text-center">My Squad</h2>
+      
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+        <div className="bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl p-6 text-center shadow-xl hover:scale-105 hover:-translate-y-1 transition-all duration-300">
+          <div className="text-white text-6xl mb-4">👥</div>
+          <h3 className="text-xl font-bold text-white mb-2">Duo Partner</h3>
+          <p className="text-2xl font-bold text-yellow-300">bero</p>
+          <p className="text-purple-100 mt-2">Build Master</p>
+        </div>
+        
+        <div className="bg-gradient-to-br from-gray-500 to-gray-700 rounded-2xl p-6 text-center shadow-xl opacity-60 hover:scale-105 hover:-translate-y-1 transition-all duration-300">
+          <div className="text-white text-6xl mb-4">🎯</div>
+          <h3 className="text-xl font-bold text-white mb-2">Trio</h3>
+          <p className="text-xl font-bold text-gray-300">Sem trio fixo</p>
+          <p className="text-gray-200 mt-2">À procura!</p>
+        </div>
+      </div>
+    </div>
+  );
+
+  const RankingSection = () => (
+    <div className="flex flex-col items-center justify-center h-full">
+      <div className="text-yellow-400 text-8xl mb-6 animate-bounce">🏆</div>
+      <h2 className="text-4xl font-bold text-white mb-8 text-center">Power Ranking</h2>
+      
+      <div className="w-80 bg-gray-300 rounded-full h-8 mb-4 overflow-hidden">
+        <div 
+          className="h-full bg-gradient-to-r from-green-400 via-yellow-400 to-red-500 rounded-full transition-all duration-2000 ease-out relative"
+          style={{ width: currentSection === 4 ? '76%' : '0%' }}
+        >
+          <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
+        </div>
+      </div>
+      
+      <div className="text-center">
+        <p className="text-6xl font-black text-yellow-400 mb-2 animate-pulse">76 PR</p>
+        <p className="text-xl text-blue-200">Elite Elo</p>
+        <p className="text-lg text-green-400 mt-2 animate-pulse">🔥 Top Player PT</p>
+      </div>
+    </div>
+  );
+
+  const StatsSection = () => (
+    <div className="flex flex-col items-center justify-center h-full">
+      <div className="mb-8 animate-bounce">
+        <div className="text-purple-400 text-8xl">🎮</div>
+      </div>
+      
+      <h2 className="text-4xl font-bold text-white mb-8 text-center">Stats</h2>
+      
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl">
+        <div className="bg-gradient-to-br from-red-500 to-red-700 rounded-2xl p-6 text-center shadow-xl hover:scale-105 hover:-translate-y-1 transition-all duration-300">
+          <div className="text-white text-5xl mb-3">💰</div>
+          <p className="text-3xl font-bold text-yellow-300">€0</p>
+          <p className="text-red-200">Total Earnings</p>
+        </div>
+        
+        <div className="bg-gradient-to-br from-gray-500 to-gray-700 rounded-2xl p-6 text-center shadow-xl hover:scale-105 hover:-translate-y-1 transition-all duration-300">
+          <div className="text-white text-5xl mb-3">🏆</div>
+          <p className="text-3xl font-bold text-yellow-300">0</p>
+          <p className="text-gray-200">Tournament Wins</p>
+        </div>
+        
+        <div className="bg-gradient-to-br from-purple-500 to-purple-700 rounded-2xl p-6 text-center shadow-xl hover:scale-105 hover:-translate-y-1 transition-all duration-300">
+          <div className="text-white text-5xl mb-3">⭐</div>
+          <p className="text-3xl font-bold text-yellow-300">Elite</p>
+          <p className="text-purple-200">Rank Status</p>
+        </div>
+      </div>
+    </div>
+  );
+
+  const ContactSection = () => (
+    <div className="flex flex-col items-center justify-center h-full">
+      <div className="mb-8 animate-bounce">
+        <div className="text-indigo-400 text-9xl">💬</div>
+      </div>
+      
+      <h2 className="text-4xl font-bold text-white mb-8 text-center">Vamos jogar!</h2>
+      
+      <div className="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-3xl p-12 text-center shadow-2xl cursor-pointer max-w-md border-4 border-indigo-300 hover:scale-110 hover:-translate-y-2 transition-all duration-300 hover:shadow-indigo-500/50 hover:shadow-2xl">
+        <div className="text-8xl mb-6 animate-bounce">
+          💬
+        </div>
+        <p className="text-white font-black text-3xl mb-4">DISCORD</p>
+        <p className="text-2xl text-indigo-200 font-bold bg-white/20 rounded-xl py-3 px-6">
+          gongas0394
+        </p>
+      </div>
+      
+      <p className="text-blue-200 mt-8 text-center text-lg">
+        Add me para uns jogos! 🎮
+      </p>
+    </div>
+  );
+
+  const renderSection = () => {
+    const sectionKey = `section-${currentSection}`;
+    switch (currentSection) {
+      case 0: return <HeroSection key={sectionKey} />;
+      case 1: return <DropSection key={sectionKey} />;
+      case 2: return <GliderSection key={sectionKey} />;
+      case 3: return <TeamSection key={sectionKey} />;
+      case 4: return <RankingSection key={sectionKey} />;
+      case 5: return <StatsSection key={sectionKey} />;
+      case 6: return <ContactSection key={sectionKey} />;
+      default: return <HeroSection key={sectionKey} />;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-purple-900 overflow-hidden relative">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 p-4">
+        <div className="flex justify-center space-x-2">
+          {sections.map((section, index) => (
+            <button
+              key={section.id}
+              onClick={() => scrollToSection(index)}
+              className={`px-4 py-2 rounded-full font-semibold transition-all duration-300 hover:scale-110 active:scale-90 ${
+                currentSection === index
+                  ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/50'
+                  : 'bg-white/20 text-blue-200 hover:bg-white/30'
+              }`}
+            >
+              <span className="hidden md:inline">{section.title}</span>
+              <span className="md:hidden">•</span>
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      {/* Main Content */}
+      <main className="pt-20 h-screen">
+        <div className="h-full px-4 md:px-8">
+          {renderSection()}
+        </div>
+      </main>
+
+      {/* Navigation Arrows */}
+      <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-4">
+        <button
+          onClick={() => setCurrentSection(Math.max(0, currentSection - 1))}
+          disabled={currentSection === 0}
+          className="bg-blue-600 text-white p-3 rounded-full shadow-lg disabled:opacity-50 disabled:cursor-not-allowed hover:scale-110 active:scale-90 transition-all duration-200 hover:shadow-blue-500/50"
+        >
+          ←
+        </button>
+        
+        <button
+          onClick={() => setCurrentSection(Math.min(sections.length - 1, currentSection + 1))}
+          disabled={currentSection === sections.length - 1}
+          className="bg-blue-600 text-white p-3 rounded-full shadow-lg disabled:opacity-50 disabled:cursor-not-allowed hover:scale-110 active:scale-90 transition-all duration-200 hover:shadow-blue-500/50"
+        >
+          →
+        </button>
+      </div>
+
+      {/* Floating elements for ambiance */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        {[...Array(8)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute text-2xl opacity-20 animate-bounce"
+            style={{
+              left: `${10 + i * 12}%`,
+              top: `${20 + (i % 3) * 20}%`,
+              animationDelay: `${i * 0.5}s`,
+              animationDuration: `${2 + i * 0.3}s`,
+            }}
+          >
+            {['⚡', '💎', '🏆', '🎯', '🚀', '🎮', '👑', '🔥'][i]}
+          </div>
+        ))}
+      </div>
+
+      {/* Particle effect */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        {[...Array(20)].map((_, i) => (
+          <div
+            key={`particle-${i}`}
+            className="absolute w-1 h-1 bg-white rounded-full opacity-30 animate-pulse"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 3}s`,
+              animationDuration: `${1 + Math.random() * 2}s`,
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default FortnitePortfolio;
